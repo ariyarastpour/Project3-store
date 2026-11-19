@@ -28,7 +28,16 @@ urlpatterns = [
         name='activation-resend'
     ),
 
-    # ─── Change password ───
+    # ─── Token login ───
+    path('token/login/', views.CustomAuthToken.as_view(), name='token-login'),
+    path('token/logout/', views.CustomDiscardAuthToken.as_view(), name='token-logout'),
+
+    # ─── JWT ───
+    path('jwt/create/', views.CustomTokenObtainPairView.as_view(), name='jwt-create'),
+    path('jwt/refresh/', TokenRefreshView.as_view(), name='jwt-refresh'),
+    path('jwt/verify/', TokenVerifyView.as_view(), name='jwt-verify'),
+
+     # ─── Change password ───
     path(
         'change-password/',
         views.ChangePasswordApiView.as_view(),
@@ -38,15 +47,6 @@ urlpatterns = [
     # ─── Reset password ───
     path('reset-password/', views.PasswordResetRequestApiView.as_view(), name='reset-password'),
     path('reset-password/confirm/', views.PasswordResetConfirmApiView.as_view(), name='reset-password-confirm'),
-
-    # ─── Token login ───
-    path('token/login/', views.CustomAuthToken.as_view(), name='token-login'),
-    path('token/logout/', views.CustomDiscardAuthToken.as_view(), name='token-logout'),
-
-    # ─── JWT ───
-    path('jwt/create/', views.CustomTokenObtainPairView.as_view(), name='jwt-create'),
-    path('jwt/refresh/', TokenRefreshView.as_view(), name='jwt-refresh'),
-    path('jwt/verify/', TokenVerifyView.as_view(), name='jwt-verify'),
 
     # ─── Profile ───
     path('profile/', views.ProfileApiView.as_view(), name='profile'),

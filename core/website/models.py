@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 from solo.models import SingletonModel
 from django.core.validators import FileExtensionValidator
 from django.core.exceptions import ValidationError
@@ -239,7 +240,6 @@ class SiteSetting(models.Model):
     
     def get_social_media(self):
         """دریافت لیست شبکه‌های اجتماعی فعال"""
-        from .models import SocialMedia
         return SocialMedia.objects.filter(is_active=True).order_by('order')
     
     def get_social_media_json(self):
@@ -582,7 +582,6 @@ class ContactSetting(models.Model):
         return "اطلاعات تماس"
     
     def get_current_year(self):
-        from django.utils import timezone
         return timezone.now().year
     
     def save(self, *args, **kwargs):
@@ -663,7 +662,6 @@ class PrivacySection(models.Model):
 
 class PrivacySetting(models.Model):
 
-    
     page_title = models.CharField(
         max_length=200,
         default="سیاست حفظ حریم خصوصی",

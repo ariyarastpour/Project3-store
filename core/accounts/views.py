@@ -30,7 +30,7 @@ class SignUpView(SuccessMessageMixin, CreateView):
 class LoginView(SuccessMessageMixin, auth_views.LoginView):
     template_name = "accounts/login.html"
     form_class = CustomAuthenticationForm
-    success_message = "کاربر با موفقیت وارد شد!"
+    success_message = "شما با موفقت وارد شدید!"
     redirect_authenticated_user = True
 
 
@@ -39,19 +39,18 @@ class LogoutView(auth_views.LogoutView):
 
 
 class SendVerificationView(LoginRequiredMixin, View):
-    
+
     def post(self, request):
         user = request.user
-        
         if user.is_verified:
-            messages.info(request, "ایمیل شما قبلاً تایید شده است.")
+            messages.info(request, "ایمیل شما قبلاً تایید شده است!")
             return redirect('website:home')
         
         ActivationToken.objects.filter(user=user).delete()
         token_obj = ActivationToken.objects.create(user=user)
         send_activation_email(user, token_obj, request)
         
-        messages.success(request, "کد تایید به ایمیل شما ارسال شد.")
+        messages.success(request, "کد تایید به ایمیل شما ارسال شد!")
         
         return redirect('verify-code')
 
@@ -61,7 +60,7 @@ class VerifyCodePageView(LoginRequiredMixin, TemplateView):
     
     def get(self, request, *args, **kwargs):
         if request.user.is_verified:
-            messages.info(request, "ایمیل شما قبلاً تایید شده است.")
+            messages.info(request, "ایمیل شما قبلاً تایید شده است!")
             return redirect('website:home')
         return super().get(request, *args, **kwargs)
 
@@ -73,22 +72,22 @@ class VerifyEmailView(LoginRequiredMixin, View):
         code = request.POST.get('code', '').strip()
         
         if user.is_verified:
-            messages.info(request, "ایمیل شما قبلاً تایید شده است.")
+            messages.info(request, "ایمیل شما قبلاً تایید شده است!")
             return redirect('website:home')
         
         if not code or len(code) != 6:
-            messages.error(request, "کد باید ۶ رقم باشد.")
+            messages.error(request, "کد باید ۶ رقم باشد!")
             return redirect('verify-code')
         
         token_obj = ActivationToken.objects.filter(user=user, otp_code=code).first()
 
         if not token_obj:
-            messages.error(request, "کد وارد شده صحیح نیست.")
+            messages.error(request, "کد وارد شده صحیح نیست!")
             return redirect('verify-code')
         
         if token_obj.is_expired():
             token_obj.delete()
-            messages.error(request, "کد منقضی شده است. دوباره درخواست بده.")
+            messages.error(request, "کد منقضی شده است. دوباره درخواست بدهید!")
             return redirect('verify-code')
         
         user.is_verified = True

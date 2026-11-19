@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="{% static 'css/vendor.min.css' %}">
     <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/font/bootstrap-icons.css' %}">
 
+
     <!-- CSS Front Template -->
     <link rel="stylesheet" href="{% static 'css/theme.min.css' %}">
     <link rel="stylesheet" href="{% static 'vendor/toastify/toastify.css' %}">
@@ -92,13 +93,13 @@
                             <!-- End Search -->
 
                             <!-- Shopping Cart -->
-                            <!-- <button type="button" class="btn btn-ghost-secondary btn-icon" type="button"
+                            <button type="button" class="btn btn-ghost-secondary btn-icon" type="button"
                                 data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbarShoppingCart"
                                 aria-controls="offcanvasNavbarShoppingCart">
                                 <i class="bi-basket"></i>
                                 <span class="cart-item-count ">3</span>
-                            </button> -->
-                            <a href="{% url 'cart:cart-summery' %}" class="btn btn-ghost-secondary btn-icon">
+                            </button>
+                            <a href="{ url 'cart:cart-summery' %}" class="btn btn-ghost-secondary btn-icon">
                                 <i class="bi-basket"></i>
                                 <span class="cart-item-count"
                                     id="total-cart-item-count">{{cart.get_cart_quantity}}</span>

@@ -6,8 +6,14 @@ from django.dispatch import receiver
 from django.conf import settings
 from django.utils import timezone
 from datetime import timedelta
+from accounts.validators import validate_iranian_cellphone_number
 import uuid
 import random
+
+class UserType(models.IntegerChoices):
+    customer = 1, _("مشتری")
+    admin = 2, _("مدیر")
+    superuser = 3, _("مدیر کل")
 
 
 class UserManager(BaseUserManager):
@@ -24,6 +30,7 @@ class UserManager(BaseUserManager):
         extra_fields.setdefault('is_active', True)
         extra_fields.setdefault('is_staff', True)
         extra_fields.setdefault('is_superuser', True)
+        extra_fields.setdefault('user_type', UserType.superuser)
 
         if extra_fields.get('is_staff') is not True:
             raise ValueError(_("گزینه is_staff را فعال کنید!"))
@@ -34,6 +41,10 @@ class UserManager(BaseUserManager):
 
 class User(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField(max_length=200, unique=True)
+    user_type = models.IntegerField(
+        choices=UserType.choices,
+        default=UserType.customer,
+    )
     is_staff = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
     is_superuser = models.BooleanField(default=False)
@@ -66,10 +77,13 @@ class User(AbstractBaseUser, PermissionsMixin):
     
 
 class Profile(models.Model):
-    user = models.ForeignKey(User,on_delete=models.CASCADE)
+    user = models.OneToOneField(User,on_delete=models.CASCADE)
     first_name = models.CharField(max_length=200)
     last_name = models.CharField(max_length=200)
     image = models.ImageField(blank=True,null=True)
+    phone_number = models.CharField(
+        max_length=12, validators=[validate_iranian_cellphone_number]
+    )
     description = models.TextField(default='Bio')
     created_date = models.DateTimeField(auto_now_add=True)
     updated_date = models.DateTimeField(auto_now=True)

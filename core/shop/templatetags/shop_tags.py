@@ -10,6 +10,7 @@ def show_similar_products(context, product):
     similar_products = (
         Product.objects.filter(
             status=1,
+            # برحسب دسته بندی
             category=product.category
         )
         .distinct().exclude(id=product.id)

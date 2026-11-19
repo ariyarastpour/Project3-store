@@ -33,6 +33,8 @@ urlpatterns = [
     path("api-auth/", include("rest_framework.urls")),
     path('', include('website.urls')),
     path('shop/', include('shop.urls')),
+    path("dashboard/", include("dashboard.urls")),
+    path("order/", include("order.urls")),
     path('review/', include("review.urls")),
     path('accounts/', include("accounts.urls")),
     path(

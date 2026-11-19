@@ -11,6 +11,7 @@ from django.contrib.auth import get_user_model
 from django.shortcuts import get_object_or_404
 from ...models import Profile, PasswordResetToken
 from .utils import send_activation_email
+from accounts.emails import send_password_reset_email
 User = get_user_model()
 
 
@@ -30,7 +31,7 @@ class RegistrationApiView(generics.GenericAPIView):
 
         return Response(
             {
-                "detail": "ثبت‌نام انجام شد. لطفاً ایمیل خود را بررسی کنید.",
+                "detail": "ثبت‌نام انجام شد. لطفاً ایمیل خود را بررسی کنید!",
                 "email": user.email,
             },
             status=status.HTTP_201_CREATED,
@@ -46,7 +47,8 @@ class CustomAuthToken(ObtainAuthToken):
         user = serializer.validated_data['user']
         return Response({
             'user_id': user.pk,
-            'email': user.email
+            'email': user.email,
+            'user_type': user.user_type,
         })
     
 
@@ -76,26 +78,25 @@ class ChangePasswordApiView(generics.GenericAPIView):
         serializer = self.get_serializer(data= request.data)
         if serializer.is_valid():
             if not self.object.check_password(serializer.validated_data.get("old_password")):
-                return Response({"old_password" : "Wronge password."}, status=status.HTTP_400_BAD_REQUEST)
-            self.object.set_password(serializer.data.get("new_password1"))
+                return Response({"old_password" : "Wrong password."}, status=status.HTTP_400_BAD_REQUEST)
+            self.object.set_password(serializer.validated_data.get("new_password1"))
             self.object.save()
-            return Response({"details": "password changed successfully"}, status=status.HTTP_200_OK)
+            return Response({"details": "password changed successfully!"}, status=status.HTTP_200_OK)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
 class ProfileApiView(generics.RetrieveUpdateAPIView):
     serializer_class = ProfileSerializer
-    queryset = Profile.objects.all()
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    permission_classes = [IsAuthenticated]
 
+    def get_queryset(self):
+        return Profile.objects.filter(user=self.request.user)
+    
     def get_object(self):
-        queryset = self.get_queryset()
-        obj = get_object_or_404(queryset, user= self.request.user)
-        return obj
+        return get_object_or_404(self.get_queryset(), user=self.request.user)
 
 
 class ActivationView(generics.GenericAPIView):
-
     serializer_class = ActivationSerializer
     permission_classes = [AllowAny]
 
@@ -114,7 +115,7 @@ class ActivationView(generics.GenericAPIView):
 
         return Response(
             {
-                "detail": "حساب شما با موفقیت فعال شد.",
+                "detail": "حساب شما با موفقیت فعال شد!",
                 "email": user.email,
             },
             status=status.HTTP_200_OK,
@@ -141,7 +142,7 @@ class ActivationCodeView(generics.GenericAPIView):
 
         return Response(
             {
-                "detail": "حساب شما با موفقیت فعال شد.",
+                "detail": "حساب شما با موفقیت فعال شد!",
                 "email": user.email,
             },
             status=status.HTTP_200_OK,
@@ -156,7 +157,7 @@ class ResendActivationView(generics.GenericAPIView):
         email = request.data.get('email', '').lower().strip()
 
         generic_response = {
-            "detail": "اگر این ایمیل در سیستم ثبت شده باشد، لینک فعال‌سازی ارسال می‌شود."
+            "detail": "اگر این ایمیل در سیستم ثبت شده باشد، لینک فعال‌سازی ارسال می‌شود!"
         }
 
         try:
@@ -166,7 +167,7 @@ class ResendActivationView(generics.GenericAPIView):
 
         if user.is_verified:
             return Response(
-                {"detail": "این حساب قبلاً فعال شده است."},
+                {"detail": "این حساب قبلاً فعال شده است!"},
                 status=status.HTTP_200_OK,
             )
 
@@ -177,22 +178,6 @@ class ResendActivationView(generics.GenericAPIView):
 
         return Response(generic_response, status=status.HTTP_200_OK)
  
-
-# accounts/api/v1/views.py
-from django.contrib.auth import get_user_model
-from rest_framework import generics, status
-from rest_framework.permissions import AllowAny
-from rest_framework.response import Response
-
-from accounts.emails import send_password_reset_email
-from accounts.models import PasswordResetToken
-
-from .serializers import (
-    PasswordResetRequestSerializer,
-    PasswordResetConfirmSerializer,
-)
-
-User = get_user_model()
 
 
 class PasswordResetRequestApiView(generics.GenericAPIView):
@@ -206,7 +191,7 @@ class PasswordResetRequestApiView(generics.GenericAPIView):
         email = serializer.validated_data['email']
 
         generic_response = {
-            "detail": "اگر این ایمیل در سیستم ثبت شده باشد، لینک بازنشانی ارسال می‌شود."
+            "detail": "اگر این ایمیل در سیستم ثبت شده باشد، لینک بازنشانی ارسال می‌شود!"
         }
 
         try:
@@ -238,7 +223,7 @@ class PasswordResetConfirmApiView(generics.GenericAPIView):
 
         return Response(
             {
-                "detail": "رمز عبور با موفقیت تغییر کرد.",
+                "detail": "رمز عبور با موفقیت تغییر کرد!",
                 "email": user.email,
             },
             status=status.HTTP_200_OK,

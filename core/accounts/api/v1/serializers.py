@@ -5,8 +5,7 @@ from django.contrib.auth import authenticate
 from django.utils.translation import gettext_lazy as _
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from django.contrib.auth import get_user_model
-from ...models import Profile, PasswordResetToken
-from accounts.models import ActivationToken
+from ...models import Profile, PasswordResetToken, ActivationToken, UserType
 
 User = get_user_model()
 
@@ -25,7 +24,7 @@ class RegistrationSerializer(serializers.ModelSerializer):
     def validate_email(self, value):
         value = value.lower().strip()
         if User.objects.filter(email=value).exists():
-            raise serializers.ValidationError(_("این ایمیل قبلاً ثبت شده است."))
+            raise serializers.ValidationError(_("این ایمیل قبلاً ثبت شده است!"))
         return value
 
     def validate(self, attrs):
@@ -34,7 +33,7 @@ class RegistrationSerializer(serializers.ModelSerializer):
 
         if password != confirm:
             raise serializers.ValidationError(
-                {'confirm_password': _("رمز عبور و تکرار آن یکسان نیستند.")}
+                {'confirm_password': _("رمز عبور و تکرار آن یکسان نیستند!")}
             )
 
         try:
@@ -45,13 +44,13 @@ class RegistrationSerializer(serializers.ModelSerializer):
         return attrs
 
     def create(self, validated_data):
-        """ساخت کاربر"""
         validated_data.pop('confirm_password', None)
         user = User.objects.create_user(
             email=validated_data['email'],
             password=validated_data['password'],
             is_active=False,
             is_verified=False,
+            user_type=UserType.customer
         )
         return user
     
@@ -80,16 +79,14 @@ class CustomAuthTokenSerializer(serializers.Serializer):
             user = authenticate(request=self.context.get('request'),
                                 email=email, password=password)
 
-            # The authenticate call simply returns None for is_active=False
-            # users. (Assuming the default ModelBackend authentication
-            # backend.)
+
             if not user:
-                msg = _('Unable to log in with provided credentials.')
+                msg = _('اکانت شما هنوز ثبت نشده است. لطفا ابتدا ثبت نام کنید!')
                 raise serializers.ValidationError(msg, code='authorization')
             if not user.is_verified:
-                raise serializers.ValidationError({"details": "user is not verified"})
+                raise serializers.ValidationError({"details": "اکانت شما هنوز تایید نشده است!"})
         else:
-            msg = _('Must include "username" and "password".')
+            msg = _('لطفا ایمیل وگذرواژه خود را وارد کنید!')
             raise serializers.ValidationError(msg, code='authorization')
 
         attrs['user'] = user
@@ -99,19 +96,27 @@ class CustomAuthTokenSerializer(serializers.Serializer):
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
     username_field = 'email'
 
+    @classmethod
+    def get_token(cls, user):
+        token = super().get_token(user)
+        token['user_type'] = user.user_type
+        token['email'] = user.email
+        return token
+
     def validate(self, attrs):
         validated_data = super().validate(attrs)
         if not self.user.is_verified:
-            raise serializers.ValidationError({"details": "user is not verified"})
+            raise serializers.ValidationError({"details": "اکانت شما هنوز تایید نشده است!"})
         validated_data['email'] = self.user.email
         validated_data['user_id'] = self.user.id
+        validated_data['user_type'] = self.user.user_type
         return validated_data
-    
+
 
 class ChangePasswordSerializer(serializers.Serializer):
-    old_password = serializers.CharField(required=True)
-    new_password1 = serializers.CharField(required=True)
-    new_password2 = serializers.CharField(required=True)
+    old_password = serializers.CharField(required=True, write_only=True)
+    new_password1 = serializers.CharField(required=True, write_only=True)
+    new_password2 = serializers.CharField(required=True, write_only=True)
 
     def validate(self, attrs):
         if attrs.get('new_password1') != attrs.get('new_password2'):
@@ -126,10 +131,12 @@ class ChangePasswordSerializer(serializers.Serializer):
 
 class ProfileSerializer(serializers.ModelSerializer):
     email = serializers.CharField(source='user.email', read_only=True)
+    user_type = serializers.IntegerField(source='user.user_type', read_only=True)
 
     class Meta:
         model = Profile
-        fields = ['id', 'email', 'first_name', 'last_name', 'image', 'description']
+        fields = ['id', 'email', 'user_type', 'first_name', 'last_name', 'image', 'description']
+        read_only_fields = ['id', 'email', 'user_type']
 
 
 
@@ -140,14 +147,14 @@ class ActivationSerializer(serializers.Serializer):
         try:
             token_obj = ActivationToken.objects.select_related('user').get(token=value)
         except ActivationToken.DoesNotExist:
-            raise serializers.ValidationError("لینک نامعتبر است.")
+            raise serializers.ValidationError("لینک نامعتبر است!")
 
         if token_obj.is_expired():
             token_obj.delete()
-            raise serializers.ValidationError("لینک منقضی شده است.")
+            raise serializers.ValidationError("لینک منقضی شده است!")
 
         if token_obj.user.is_verified:
-            raise serializers.ValidationError("حساب قبلاً فعال شده است.")
+            raise serializers.ValidationError("حساب قبلاً فعال شده است!")
 
         self.context['token_obj'] = token_obj
         return value
@@ -165,19 +172,19 @@ class ActivationCodeSerializer(serializers.Serializer):
             user = User.objects.get(email=email)
         except User.DoesNotExist:
             raise serializers.ValidationError(
-                {"detail": "کاربری با این ایمیل وجود ندارد."}
+                {"detail": "کاربری با این ایمیل وجود ندارد!"}
             )
 
         token_obj = ActivationToken.objects.filter(user=user, otp_code=code).first()
         if not token_obj:
-            raise serializers.ValidationError({"code": "کد وارد شده صحیح نیست."})
+            raise serializers.ValidationError({"code": "کد وارد شده صحیح نیست!"})
 
         if token_obj.is_expired():
             token_obj.delete()
-            raise serializers.ValidationError({"code": "کد منقضی شده است."})
+            raise serializers.ValidationError({"code": "کد منقضی شده است!"})
 
         if user.is_verified:
-            raise serializers.ValidationError({"detail": "حساب قبلاً فعال شده است."})
+            raise serializers.ValidationError({"detail": "حساب شما قبلاً فعال شده است!"})
 
         attrs['token_obj'] = token_obj
         return attrs
@@ -188,7 +195,9 @@ class ResendActivationSerializer(serializers.Serializer):
 
     def validate_email(self, value):
         return value.lower().strip()
+    
 
+# Reset password
 class PasswordResetRequestSerializer(serializers.Serializer):
     email = serializers.EmailField(required=True)
 
@@ -219,27 +228,26 @@ class PasswordResetConfirmSerializer(serializers.Serializer):
                 email = attrs.get('email')
                 if not email:
                     raise serializers.ValidationError(
-                        {"email": "برای استفاده از کد، ایمیل الزامی است."}
+                        {"email": "برای استفاده از کد، ایمیل الزامی است!"}
                     )
                 token_obj = PasswordResetToken.objects.select_related('user').filter(
                     user__email=email.lower().strip(),
                     otp_code=code,
                 ).first()
                 if not token_obj:
-                    raise serializers.ValidationError({"code": "کد وارد شده صحیح نیست."})
+                    raise serializers.ValidationError({"code": "کد وارد شده صحیح نیست!"})
         except PasswordResetToken.DoesNotExist:
-            raise serializers.ValidationError({"token": "لینک نامعتبر است."})
+            raise serializers.ValidationError({"token": "لینک نامعتبر است!"})
 
         if token_obj.is_expired():
             token_obj.delete()
             raise serializers.ValidationError(
-                {"detail": "لینک/کد منقضی شده است. لطفاً دوباره درخواست دهید."}
+                {"detail": "لینک/کد منقضی شده است. لطفاً دوباره درخواست دهید!"}
             )
 
         if attrs['new_password'] != attrs['confirm_password']:
             raise serializers.ValidationError(
-                {"confirm_password": "رمز عبور و تکرار آن یکسان نیستند."}
+                {"confirm_password": "رمز عبور و تکرار آن یکسان نیستند!"}
             )
-
         attrs['token_obj'] = token_obj
         return attrs

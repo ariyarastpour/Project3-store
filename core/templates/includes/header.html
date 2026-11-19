@@ -28,31 +28,42 @@
         <ul class="navbar-nav">
           {% render_header_menu %}
           
-          {% comment %} <!-- Shopping Cart -->
-          <a href="{% url 'website:home' %}" class="btn btn-ghost-secondary btn-icon">
-            <i class="bi-basket"></i>
-            <span class="cart-item-count" id="cart-item-count">{{cart.get_cart_quantity}}</span>
-          </a>
-          <!-- End Shopping Cart -->
-          {% if request.user.is_authenticated %}
-          <button class="btn btn-ghost-secondary btn-icon" id="dropdownMenuLink"
-          data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-          <span class="avatar avatar-sm avatar-circle">
-              <img class="avatar-img" src="http://127.0.0.1:9000/media/{{request.user.user_profile.avatar}}"
-                  alt="Image Description">
-          </span>
-          </button>
-
-          <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-          <a class="dropdown-item" href="{% url 'dashboard:check' %}">پروفایل</a>
-          <a class="dropdown-item" href="{% url 'logout' %}">خروج</a>
-          </div>
-          {% else %}
-          <a class="btn btn-primary btn-transition" href="{% url 'login' %}">ورود</a>
-          {% endif %}
+          <!-- Shopping Cart -->
+          <li class="nav-item">
+            <a href="{% url 'website:home' %}" class="btn btn-link text-secondary p-1 position-relative" title="سبد خرید">
+              <i class="bi-basket fs-5"></i>
+              <span class="cart-item-count position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-item-count">{{cart.get_cart_quantity}}</span>
+            </a>
           </li>
+          <!-- End Shopping Cart -->
+          
+          {% if request.user.is_authenticated %}
+          <li class="nav-item dropdown">
+            <button class="btn btn-link text-secondary p-1 dropdown-toggle" id="dropdownMenuLink"
+              data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <span class="avatar avatar-sm avatar-circle">
+                {% if request.user.profile.image %}
+                  <img class="avatar-img rounded-circle" src="{{ request.user.profile.image.url }}"
+                      alt="پروفایل" width="32" height="32">
+                {% else %}
+                  <img class="avatar-img rounded-circle" src="{% static 'img\160x160\img1.jpg' %}"
+                      alt="پروفایل پیش‌فرض" width="32" height="32">
+                {% endif %}
+              </span>
+            </button>
+
+            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuLink">
+              <a class="dropdown-item" href="{% url 'dashboard:check' %}">پروفایل</a>
+              <a class="dropdown-item" href="{% url 'logout' %}">خروج</a>
+            </div>
+          </li>
+          {% else %}
+          <li class="nav-item">
+            <a class="btn btn-primary btn-transition" href="{% url 'login' %}">ورود</a>
+          </li>
+          {% endif %}
         </ul>
-      </div> {% endcomment %}
+      </div>
       <!-- End Collapse -->
     </nav>
   </div>

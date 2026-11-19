@@ -16,7 +16,7 @@ services:
   
   smtp4dev:
     image: rnwood/smtp4dev:v3
-    restart: on-failure
+    restart: on-failuredocker-compose exec backend sh -c 'python manage.py makemigrations'
     ports:
       # Change the number before : to the port the web interface should be accessible on
       # Add 127.0.0.1: prefix for localhost-only access (recommended for security)

@@ -33,6 +33,7 @@ class Product(models.Model):
 
     def offer(self):
         if self.discount_percent:
+            # فرآیند تخفیف
             return self.price - (self.price * self.discount_percent) / 100
         return self.price
 
