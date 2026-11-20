@@ -16,7 +16,7 @@ class SignUpView(SuccessMessageMixin, CreateView):
     template_name = 'accounts/signup.html'
     form_class = RegistrationForm
     success_message = 'ثبت نام کاربر با موفقیت انجام شد!'
-    success_url = '/'
+    success_url = '/dashboard/check'
 
     def form_valid(self, form):
         response = super().form_valid(form)

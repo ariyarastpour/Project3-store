@@ -1,6 +1,8 @@
 from django.shortcuts import render, get_object_or_404
 from django.views.generic import TemplateView, ListView, DetailView
+from django.views import generic
 from .models import *
+from django.http import JsonResponse
 from django.db.models import Count, Q
 from django.core.exceptions import FieldError
 from review.models import Review
@@ -123,3 +125,17 @@ def CategoryView(request, slug):
         'category': category
     }
     return render(request, 'shop/products-list.html', context)
+
+
+class AddOrRemoveWish(generic.View):
+    def post(self, request, *args, **kwargs):
+        product_id = request.POST.get("product_id")
+        if product_id:
+            wish_obj, created = WishList.objects.get_or_create(
+                user=request.user, product_id=product_id
+            )
+            message = "محصول به لیست علایق اضافه شد"
+            if not created:
+                wish_obj.delete()
+                message = "محصول از لیست علایق حذف شد"
+        return JsonResponse({"message": message})

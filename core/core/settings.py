@@ -145,6 +145,8 @@ EMAIL_USE_TLS = True
 
 # Authentication
 AUTH_USER_MODEL = 'accounts.User'
+LOGIN_REDIRECT_URL = '/dashboard/check/'
+LOGOUT_REDIRECT_URL = '/'
 
 #404 
 # DEBUG_PROPAGATE_EXCEPTIONS = True
