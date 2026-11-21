@@ -11,7 +11,7 @@ class WishListView(LoginRequiredMixin, IsCustomerUserType, ListView):
     template_name = "dashboard/customer/wishlist/wishlist.html"
     context_object_name = "wishes"
 
-    paginate_by = 1
+    paginate_by = 5
 
     def get_queryset(self):
         return WishList.objects.filter(user=self.request.user)

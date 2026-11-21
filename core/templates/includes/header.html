@@ -2,7 +2,14 @@
 <!-- برای استفاده از تگ render_header_menu -->
 
 <!-- ========== HEADER ========== -->
-<header id="header" class="navbar navbar-expand-lg navbar-end navbar-light">
+<header
+  id="header"
+  class="navbar navbar-expand-lg navbar-end navbar-light navbar-show-hide"
+  data-hs-header-options='{
+        "fixMoment": 500,
+        "fixEffect": "slide"
+      }'
+>
   <div class="container">
     <nav class="js-mega-menu navbar-nav-wrap">
       <!-- Default Logo -->
@@ -13,7 +20,7 @@
       >
         <img
           class="navbar-brand-logo"
-          src="{{site_settings.logo.url}}"
+          src="{% static 'svg/logos/logo.svg' %}"
           alt="Logo"
         />
       </a>
@@ -41,23 +48,57 @@
       <!-- Collapse -->
       <div class="collapse navbar-collapse" id="navbarNavDropdown">
         <ul class="navbar-nav">
-          {% render_header_menu %}
-
-          <!-- Shopping Cart -->
           <li class="nav-item">
             <a
+              class="nav-link {% if request.resolver_match.view_name == 'website:home' %} active {% endif %}"
               href="{% url 'website:home' %}"
-              class="btn btn-link text-secondary p-1 position-relative"
-              title="سبد خرید"
+              >صفحه اصلی</a
             >
-              <i class="bi-basket fs-5"></i>
-              <span
-                class="cart-item-count position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-                id="cart-item-count"
-                >{{cart.get_cart_quantity}}</span
-              >
-            </a>
           </li>
+          <li class="nav-item">
+            <a
+              class="nav-link {% if request.resolver_match.view_name == 'shop:product-grid' %} active {% endif %}"
+              href="{% url 'shop:list_grid' %}"
+              >لیست محصولات</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link {% if request.resolver_match.view_name == 'website:about' %} active {% endif %}"
+              href="{% url 'website:about' %}"
+              >درباره ما</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link {% if request.resolver_match.view_name == 'website:contact' %} active {% endif %}"
+              href="{% url 'website:contact' %}"
+              >ارتباط با ما</a
+            >
+          </li>
+
+          <li class="nav-item">
+            <button
+              class="btn btn-ghost-secondary btn-icon"
+              type="button"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#offcanvasNavbarSearch"
+              aria-controls="offcanvasNavbarSearch"
+            >
+              <i class="bi-search"></i>
+            </button>
+          </li>
+
+          <!-- Shopping Cart -->
+          <a
+            href="{ url 'cart:cart-summery' %}"
+            class="btn btn-ghost-secondary btn-icon"
+          >
+            <i class="bi-basket"></i>
+            <span class="cart-item-count" id="total-cart-item-count"
+              >{{cart.get_cart_quantity}}</span
+            >
+          </a>
           <!-- End Shopping Cart -->
 
           {% if request.user.is_authenticated %}
@@ -100,12 +141,7 @@
               >
               <form method="post" action="{% url 'logout' %}" class="m-0 p-0">
                 {% csrf_token %}
-                <button
-                  type="submit"
-                  class="dropdown-item"
-                >
-                  خروج
-                </button>
+                <button type="submit" class="dropdown-item">خروج</button>
               </form>
             </div>
           </li>
@@ -122,4 +158,50 @@
     </nav>
   </div>
 </header>
+
 <!-- ========== END HEADER ========== -->
+
+<!-- Offcanvas Search -->
+<div
+  class="offcanvas offcanvas-top offcanvas-navbar-search bg-light"
+  tabindex="-1"
+  id="offcanvasNavbarSearch"
+>
+  <div class="offcanvas-body">
+    <div class="container">
+      <div class="w-lg-75 mx-lg-auto">
+        <div class="d-flex justify-content-end mb-3">
+          <button
+            type="button"
+            class="btn-close text-reset"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <div class="mb-7">
+          <!-- Form -->
+          <form action="{% url 'shop:list_grid' %}">
+            <!-- Input Card -->
+            <div class="input-card">
+              <div class="input-card-form">
+                <input
+                  type="text"
+                  class="form-control form-control-lg"
+                  placeholder="جستجو محصولات"
+                  name="q"
+                  aria-label="جستجو محصولات"
+                />
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg">
+                جستجو کردن
+              </button>
+            </div>
+            <!-- End Input Card -->
+          </form>
+          <!-- End Form -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

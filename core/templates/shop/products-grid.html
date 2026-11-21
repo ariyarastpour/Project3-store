@@ -5,6 +5,7 @@
 
 {% block title %}محصولات{% endblock %}
 
+
 {% block content %}
     <!-- Breadcrumb -->
     <div class="bg-light">
@@ -185,10 +186,11 @@
 
                   {% if request.user.is_authenticated %}
                   <div class="card-pinned-top-end">
-                    <button type="button" class="btn btn-outline-danger btn-xs btn-icon rounded-circle {% if product.id in is_wished %}active{% endif %}" 
-                    data-bs-toggle="tooltip" data-bs-placement="top" 
-                    title="{% if product.id in is_wished %}حذف از علایق{% else %}افزودن به علایق{% endif %}" 
-                    onclick="modify_wish(this,`{{product.id}}`)">
+                    <button type="button"
+                            class="btn btn-outline-danger btn-xs btn-icon rounded-circle {% if product.id in is_wished %}active{% endif %}"
+                            data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="{% if product.id in is_wished %}حذف از علایق{% else %}افزودن به علایق{% endif %}"
+                            onclick="modify_wish(this, `{{ product.id }}`)">
                       {% if product.id in is_wished %}
                         <i class="bi-heart-fill"></i>
                       {% else %}
