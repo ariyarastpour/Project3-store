@@ -1,5 +1,6 @@
 from .models import SiteSetting, LoaderSetting
 
+
 def site_settings(request):
 
     try:
@@ -7,10 +8,11 @@ def site_settings(request):
 
     except SiteSetting.DoesNotExist:
         settings = None
-        
+
     return {
-        'site_settings': settings,
+        "site_settings": settings,
     }
+
 
 def loader_settings(request):
 
@@ -18,7 +20,5 @@ def loader_settings(request):
         settings = LoaderSetting.get_settings()
     except:
         settings = None
-    
-    return {
-        'loader_settings': settings
-    }
+
+    return {"loader_settings": settings}

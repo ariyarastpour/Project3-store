@@ -6,11 +6,11 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('website', '0007_teammember_alter_headermenuitem_options'),
+        ("website", "0007_teammember_alter_headermenuitem_options"),
     ]
 
     operations = [
         migrations.DeleteModel(
-            name='TeamMember',
+            name="TeamMember",
         ),
     ]

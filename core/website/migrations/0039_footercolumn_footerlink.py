@@ -7,40 +7,76 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('website', '0038_remove_footerlink_column_delete_footercolumn_and_more'),
+        ("website", "0038_remove_footerlink_column_delete_footercolumn_and_more"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='FooterColumn',
+            name="FooterColumn",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('title', models.CharField(max_length=200, verbose_name='عنوان ستون')),
-                ('order', models.PositiveIntegerField(default=0, verbose_name='ترتیب نمایش')),
-                ('is_active', models.BooleanField(default=True, verbose_name='وضعیت نمایش')),
-                ('created_date', models.DateTimeField(auto_now_add=True)),
-                ('published_date', models.DateTimeField(auto_now=True)),
-                ('updated_date', models.DateTimeField()),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("title", models.CharField(max_length=200, verbose_name="عنوان ستون")),
+                (
+                    "order",
+                    models.PositiveIntegerField(default=0, verbose_name="ترتیب نمایش"),
+                ),
+                (
+                    "is_active",
+                    models.BooleanField(default=True, verbose_name="وضعیت نمایش"),
+                ),
+                ("created_date", models.DateTimeField(auto_now_add=True)),
+                ("published_date", models.DateTimeField(auto_now=True)),
+                ("updated_date", models.DateTimeField()),
             ],
             options={
-                'ordering': ['order'],
+                "ordering": ["order"],
             },
         ),
         migrations.CreateModel(
-            name='FooterLink',
+            name="FooterLink",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('title', models.CharField(max_length=200, verbose_name='عنوان لینک')),
-                ('url', models.CharField(max_length=255, verbose_name='آدرس لینک')),
-                ('order', models.PositiveIntegerField(default=0, verbose_name='ترتیب نمایش')),
-                ('is_active', models.BooleanField(default=True, verbose_name='وضعیت نمایش')),
-                ('created_date', models.DateTimeField(auto_now_add=True)),
-                ('updated_date', models.DateTimeField(auto_now=True)),
-                ('published_date', models.DateTimeField()),
-                ('column', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='links', to='website.footercolumn', verbose_name='ستون والد')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("title", models.CharField(max_length=200, verbose_name="عنوان لینک")),
+                ("url", models.CharField(max_length=255, verbose_name="آدرس لینک")),
+                (
+                    "order",
+                    models.PositiveIntegerField(default=0, verbose_name="ترتیب نمایش"),
+                ),
+                (
+                    "is_active",
+                    models.BooleanField(default=True, verbose_name="وضعیت نمایش"),
+                ),
+                ("created_date", models.DateTimeField(auto_now_add=True)),
+                ("updated_date", models.DateTimeField(auto_now=True)),
+                ("published_date", models.DateTimeField()),
+                (
+                    "column",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="links",
+                        to="website.footercolumn",
+                        verbose_name="ستون والد",
+                    ),
+                ),
             ],
             options={
-                'ordering': ['order'],
+                "ordering": ["order"],
             },
         ),
     ]

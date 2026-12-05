@@ -8,51 +8,93 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Heroslider',
+            name="Heroslider",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('title', models.CharField(max_length=200)),
-                ('image', models.ImageField(default='staticfiles/img/600x600/img1.jpg', upload_to='staticfiles/img/mockups')),
-                ('description', models.TextField()),
-                ('status', models.BooleanField(default=False)),
-                ('created_date', models.DateTimeField(auto_now_add=True)),
-                ('updated_date', models.DateTimeField(auto_now=True)),
-                ('published_date', models.DateTimeField()),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("title", models.CharField(max_length=200)),
+                (
+                    "image",
+                    models.ImageField(
+                        default="staticfiles/img/600x600/img1.jpg",
+                        upload_to="staticfiles/img/mockups",
+                    ),
+                ),
+                ("description", models.TextField()),
+                ("status", models.BooleanField(default=False)),
+                ("created_date", models.DateTimeField(auto_now_add=True)),
+                ("updated_date", models.DateTimeField(auto_now=True)),
+                ("published_date", models.DateTimeField()),
             ],
         ),
         migrations.CreateModel(
-            name='StoreFeature',
+            name="StoreFeature",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('icon', models.ImageField(default='svg/illustrations/oc-protected-card.svg', upload_to='svg/illustrations/')),
-                ('title', models.CharField(max_length=200)),
-                ('description', models.TextField()),
-                ('status', models.BooleanField(default=False)),
-                ('order', models.PositiveIntegerField(default=0)),
-                ('created_date', models.DateTimeField(auto_now_add=True)),
-                ('updated_date', models.DateTimeField(auto_now=True)),
-                ('published_date', models.DateTimeField()),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "icon",
+                    models.ImageField(
+                        default="svg/illustrations/oc-protected-card.svg",
+                        upload_to="svg/illustrations/",
+                    ),
+                ),
+                ("title", models.CharField(max_length=200)),
+                ("description", models.TextField()),
+                ("status", models.BooleanField(default=False)),
+                ("order", models.PositiveIntegerField(default=0)),
+                ("created_date", models.DateTimeField(auto_now_add=True)),
+                ("updated_date", models.DateTimeField(auto_now=True)),
+                ("published_date", models.DateTimeField()),
             ],
             options={
-                'ordering': ['order'],
+                "ordering": ["order"],
             },
         ),
         migrations.CreateModel(
-            name='HeroBottomIcon',
+            name="HeroBottomIcon",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('title', models.CharField(blank=True, max_length=100, null=True)),
-                ('image', models.ImageField(upload_to='img/160x160')),
-                ('order', models.PositiveIntegerField(default=0)),
-                ('heroslider', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='bottom_icons', to='website.heroslider')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("title", models.CharField(blank=True, max_length=100, null=True)),
+                ("image", models.ImageField(upload_to="img/160x160")),
+                ("order", models.PositiveIntegerField(default=0)),
+                (
+                    "heroslider",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="bottom_icons",
+                        to="website.heroslider",
+                    ),
+                ),
             ],
             options={
-                'ordering': ['order'],
+                "ordering": ["order"],
             },
         ),
     ]

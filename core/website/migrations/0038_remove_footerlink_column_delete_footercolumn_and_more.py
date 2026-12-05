@@ -6,18 +6,18 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('website', '0037_alter_footerlink_published_date_and_more'),
+        ("website", "0037_alter_footerlink_published_date_and_more"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='footerlink',
-            name='column',
+            model_name="footerlink",
+            name="column",
         ),
         migrations.DeleteModel(
-            name='FooterColumn',
+            name="FooterColumn",
         ),
         migrations.DeleteModel(
-            name='FooterLink',
+            name="FooterLink",
         ),
     ]

@@ -6,23 +6,31 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('website', '0010_contactform'),
+        ("website", "0010_contactform"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='ContactMessage',
+            name="ContactMessage",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=200)),
-                ('last_name', models.CharField(max_length=200)),
-                ('email', models.EmailField(max_length=254)),
-                ('phone_number', models.CharField(max_length=200)),
-                ('description', models.TextField()),
-                ('created_date', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("name", models.CharField(max_length=200)),
+                ("last_name", models.CharField(max_length=200)),
+                ("email", models.EmailField(max_length=254)),
+                ("phone_number", models.CharField(max_length=200)),
+                ("description", models.TextField()),
+                ("created_date", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.DeleteModel(
-            name='ContactForm',
+            name="ContactForm",
         ),
     ]

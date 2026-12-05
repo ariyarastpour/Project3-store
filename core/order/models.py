@@ -51,9 +51,7 @@ class OrderModel(models.Model):
         choices=OrderStatusModel.choices,
         default=OrderStatusModel.pending.value,
     )
-    final_price = models.DecimalField(
-        default=0, max_digits=10, decimal_places=0
-    )
+    final_price = models.DecimalField(default=0, max_digits=10, decimal_places=0)
 
     created_date = models.DateTimeField(auto_now_add=True)
     updated_date = models.DateTimeField(auto_now=True)
@@ -76,9 +74,7 @@ class OrderModel(models.Model):
 
     def get_totalprice(self):
         if self.coupon:
-            discount_rate = Decimal(self.coupon.discount_percent) / Decimal(
-                100
-            )
+            discount_rate = Decimal(self.coupon.discount_percent) / Decimal(100)
             return self.final_price / (Decimal(1) - discount_rate)
         return self.final_price
 

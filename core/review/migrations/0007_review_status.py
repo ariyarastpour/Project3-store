@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('review', '0006_review_dislikes_review_likes_review_parent'),
+        ("review", "0006_review_dislikes_review_likes_review_parent"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='review',
-            name='status',
+            model_name="review",
+            name="status",
             field=models.BooleanField(default=False),
         ),
     ]

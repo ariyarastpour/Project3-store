@@ -6,13 +6,15 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('accounts', '0007_alter_activationtoken_otp_code_passwordresettoken'),
+        ("accounts", "0007_alter_activationtoken_otp_code_passwordresettoken"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='user',
-            name='user_type',
-            field=models.IntegerField(choices=[(1, 'مشتری'), (2, 'مدیر'), (3, 'مدیر کل')], default=1),
+            model_name="user",
+            name="user_type",
+            field=models.IntegerField(
+                choices=[(1, "مشتری"), (2, "مدیر"), (3, "مدیر کل")], default=1
+            ),
         ),
     ]

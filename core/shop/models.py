@@ -12,19 +12,21 @@ class Category(models.Model):
 
     def __str__(self):
         return self.title
-    
+
 
 class Product(models.Model):
-    user = models.ForeignKey("accounts.Profile",on_delete=models.CASCADE)
+    user = models.ForeignKey("accounts.Profile", on_delete=models.CASCADE)
     title = models.CharField(max_length=200)
-    slug = models.SlugField(unique=True,allow_unicode=True)
-    image = models.ImageField(upload_to='img/products/')
+    slug = models.SlugField(unique=True, allow_unicode=True)
+    image = models.ImageField(upload_to="img/products/")
     description = models.TextField()
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
     stock = models.PositiveIntegerField(default=0)
     status = models.BooleanField(default=False)
     price = models.DecimalField(decimal_places=0, max_digits=10)
-    discount_percent = models.PositiveIntegerField(default=0,validators=[MinValueValidator(0),MaxValueValidator(100)])
+    discount_percent = models.PositiveIntegerField(
+        default=0, validators=[MinValueValidator(0), MaxValueValidator(100)]
+    )
     sells = models.PositiveIntegerField(default=0)
     avg_rate = models.FloatField(default=0.0)
     created_date = models.DateTimeField(auto_now_add=True)
@@ -42,23 +44,25 @@ class Product(models.Model):
 
     def __str__(self):
         return self.title
-    
+
     class Meta:
-        ordering = ['-created_date']
+        ordering = ["-created_date"]
 
     def get_absolute_url(self):
         return reverse("shop:detail", kwargs={"slug": self.slug})
-    
+
 
 class ProductGallery(models.Model):
-    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='gallery_images')
-    image = models.ImageField(upload_to='img/product-gallery/')
+    product = models.ForeignKey(
+        Product, on_delete=models.CASCADE, related_name="gallery_images"
+    )
+    image = models.ImageField(upload_to="img/product-gallery/")
     alt_text = models.CharField(max_length=200, blank=True, null=True)
 
     order = models.PositiveIntegerField(default=0, verbose_name="ترتیب نمایش")
 
     class Meta:
-        ordering = ['order']
+        ordering = ["order"]
 
     def __str__(self):
         return f"{self.product.title} - Image {self.order}"

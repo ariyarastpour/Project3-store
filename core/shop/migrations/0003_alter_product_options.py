@@ -6,12 +6,12 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('shop', '0002_product_category_wishlist'),
+        ("shop", "0002_product_category_wishlist"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='product',
-            options={'ordering': ['-created_date']},
+            name="product",
+            options={"ordering": ["-created_date"]},
         ),
     ]

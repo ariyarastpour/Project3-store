@@ -27,7 +27,9 @@ class CustomAuthenticationForm(AuthenticationForm):
 
     def confirm_login_allowed(self, user):
         if not user.is_active:
-            raise forms.ValidationError("اکانت شما هنوز فعال نشده است، برای پیگیری با پشتیبانی تماس بگیرید.")
+            raise forms.ValidationError(
+                "اکانت شما هنوز فعال نشده است، برای پیگیری با پشتیبانی تماس بگیرید."
+            )
 
 
 class SetPasswordForm(forms.Form):
@@ -43,7 +45,7 @@ class SetPasswordForm(forms.Form):
         strip=False,
         widget=forms.PasswordInput(
             attrs={"autocomplete": "new-password", "class": "form-control"}
-        )
+        ),
     )
 
     def __init__(self, user, *args, **kwargs):
@@ -56,8 +58,7 @@ class SetPasswordForm(forms.Form):
 
         if password1 and password2 and password1 != password2:
             raise ValidationError(
-                self.error_messages["password_mismatch"],
-                code="password_mismatch"
+                self.error_messages["password_mismatch"], code="password_mismatch"
             )
         password_validation.validate_password(password2, self.user)
         return password2
@@ -67,5 +68,5 @@ class SetPasswordForm(forms.Form):
         self.user.set_password(password)
         if commit:
             self.user.save()
-        
+
         return self.user

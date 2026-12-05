@@ -1,5 +1,9 @@
 from django.urls import path
-from dashboard.customer.views.profile import ProfileView, ChangePassView, CustomerDashboard
+from dashboard.customer.views.profile import (
+    ProfileView,
+    ChangePassView,
+    CustomerDashboard,
+)
 
 urlpatterns = [
     path("", CustomerDashboard.as_view(), name="home"),

@@ -7,49 +7,99 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('website', '0003_brandlogo'),
+        ("website", "0003_brandlogo"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='FooterColumn',
+            name="FooterColumn",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('title', models.CharField(max_length=200, verbose_name='عنوان ستون')),
-                ('order', models.PositiveIntegerField(default=0, verbose_name='ترتیب نمایش')),
-                ('is_active', models.BooleanField(default=True, verbose_name='وضعیت نمایش')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("title", models.CharField(max_length=200, verbose_name="عنوان ستون")),
+                (
+                    "order",
+                    models.PositiveIntegerField(default=0, verbose_name="ترتیب نمایش"),
+                ),
+                (
+                    "is_active",
+                    models.BooleanField(default=True, verbose_name="وضعیت نمایش"),
+                ),
             ],
             options={
-                'ordering': ['order'],
+                "ordering": ["order"],
             },
         ),
         migrations.CreateModel(
-            name='HeaderMenuItem',
+            name="HeaderMenuItem",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('title', models.CharField(max_length=200, verbose_name='عنوان لینک')),
-                ('url', models.CharField(max_length=255, verbose_name='آدرس لینک')),
-                ('order', models.PositiveIntegerField(default=0, verbose_name='ترتیب نمایش')),
-                ('is_active', models.BooleanField(default=True, verbose_name='وضعیت نمایش')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("title", models.CharField(max_length=200, verbose_name="عنوان لینک")),
+                ("url", models.CharField(max_length=255, verbose_name="آدرس لینک")),
+                (
+                    "order",
+                    models.PositiveIntegerField(default=0, verbose_name="ترتیب نمایش"),
+                ),
+                (
+                    "is_active",
+                    models.BooleanField(default=True, verbose_name="وضعیت نمایش"),
+                ),
             ],
             options={
-                'verbose_name': 'آیتم منوی هدر',
-                'verbose_name_plural': 'آیتم\u200cهای منوی هدر',
-                'ordering': ['order'],
+                "verbose_name": "آیتم منوی هدر",
+                "verbose_name_plural": "آیتم\u200cهای منوی هدر",
+                "ordering": ["order"],
             },
         ),
         migrations.CreateModel(
-            name='FooterLink',
+            name="FooterLink",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('title', models.CharField(max_length=200, verbose_name='عنوان لینک')),
-                ('url', models.CharField(max_length=255, verbose_name='آدرس لینک')),
-                ('order', models.PositiveIntegerField(default=0, verbose_name='ترتیب نمایش')),
-                ('is_active', models.BooleanField(default=True, verbose_name='وضعیت نمایش')),
-                ('column', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='links', to='website.footercolumn', verbose_name='ستون والد')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("title", models.CharField(max_length=200, verbose_name="عنوان لینک")),
+                ("url", models.CharField(max_length=255, verbose_name="آدرس لینک")),
+                (
+                    "order",
+                    models.PositiveIntegerField(default=0, verbose_name="ترتیب نمایش"),
+                ),
+                (
+                    "is_active",
+                    models.BooleanField(default=True, verbose_name="وضعیت نمایش"),
+                ),
+                (
+                    "column",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="links",
+                        to="website.footercolumn",
+                        verbose_name="ستون والد",
+                    ),
+                ),
             ],
             options={
-                'ordering': ['order'],
+                "ordering": ["order"],
             },
         ),
     ]

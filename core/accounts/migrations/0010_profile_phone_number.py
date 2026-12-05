@@ -7,14 +7,18 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('accounts', '0009_alter_profile_user'),
+        ("accounts", "0009_alter_profile_user"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='profile',
-            name='phone_number',
-            field=models.CharField(default=1, max_length=12, validators=[accounts.validators.validate_iranian_cellphone_number]),
+            model_name="profile",
+            name="phone_number",
+            field=models.CharField(
+                default=1,
+                max_length=12,
+                validators=[accounts.validators.validate_iranian_cellphone_number],
+            ),
             preserve_default=False,
         ),
     ]

@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('website', '0011_contactmessage_delete_contactform'),
+        ("website", "0011_contactmessage_delete_contactform"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='contactmessage',
-            name='phone_number',
+            model_name="contactmessage",
+            name="phone_number",
             field=models.CharField(blank=True, max_length=200, null=True),
         ),
     ]

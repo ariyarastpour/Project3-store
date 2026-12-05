@@ -29,9 +29,7 @@ class AddAddressesView(
         return super().form_valid(form)
 
 
-class ChangeAddressesView(
-    LoginRequiredMixin, IsCustomerUserType, UpdateView
-):
+class ChangeAddressesView(LoginRequiredMixin, IsCustomerUserType, UpdateView):
     template_name = "dashboard/customer/orders/change-addresses.html"
     form_class = AddAddressesForm
     success_url = reverse_lazy("dashboard:customer:addresses")

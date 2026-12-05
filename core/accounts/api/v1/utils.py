@@ -21,14 +21,14 @@ def send_activation_email(user, token_obj, request):
     )
 
     email = EmailMessage(
-        'accounts/email/activation.tpl',
+        "accounts/email/activation.tpl",
         {
-            'email': user.email,
-            'link': activation_link,
-            'code': token_obj.otp_code,
-            'expires_hours': 24,
+            "email": user.email,
+            "link": activation_link,
+            "code": token_obj.otp_code,
+            "expires_hours": 24,
         },
-        'Front@shop.com',
+        "Front@shop.com",
         [user.email],
     )
 

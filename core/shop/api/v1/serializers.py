@@ -3,10 +3,11 @@ from ...models import Product, Category
 from rest_framework.reverse import reverse
 from accounts.models import Profile
 
+
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ['id', 'title', 'slug']
+        fields = ["id", "title", "slug"]
 
 
 class ProductSerializer(serializers.ModelSerializer):
@@ -14,12 +15,11 @@ class ProductSerializer(serializers.ModelSerializer):
     relative_url = serializers.ReadOnlyField(source="get_absolute_url")
     absolute_url = serializers.SerializerMethodField(method_name="obj_absolute_url")
 
-
     class Meta:
         model = Product
         fields = [
             "id",
-            'user',
+            "user",
             "category",
             "title",
             "slug",
@@ -44,7 +44,6 @@ class ProductSerializer(serializers.ModelSerializer):
             "updated_date",
         ]
 
-
     def obj_absolute_url(self, obj):
         request = self.context.get("request")
         return reverse(
@@ -61,9 +60,11 @@ class ProductSerializer(serializers.ModelSerializer):
             rep.pop("absolute_url", None)
         else:
             rep.pop("description", None)
-        rep['category'] = CategorySerializer(instance.category).data
+        rep["category"] = CategorySerializer(instance.category).data
         return rep
 
     def create(self, validated_data):
-        validated_data['user'] = Profile.objects.get(user__id = self.context.get("request").user.id)
+        validated_data["user"] = Profile.objects.get(
+            user__id=self.context.get("request").user.id
+        )
         return super().create(validated_data)

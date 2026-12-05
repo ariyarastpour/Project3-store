@@ -6,12 +6,12 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('website', '0025_privacysettings_sitesettings'),
+        ("website", "0025_privacysettings_sitesettings"),
     ]
 
     operations = [
         migrations.RenameModel(
-            old_name='SiteSettings',
-            new_name='SiteSetting',
+            old_name="SiteSettings",
+            new_name="SiteSetting",
         ),
     ]

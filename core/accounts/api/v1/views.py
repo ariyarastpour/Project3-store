@@ -5,13 +5,18 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.authtoken.views import ObtainAuthToken
 from rest_framework.authtoken.models import Token
-from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly, AllowAny
+from rest_framework.permissions import (
+    IsAuthenticated,
+    IsAuthenticatedOrReadOnly,
+    AllowAny,
+)
 from rest_framework_simplejwt.views import TokenObtainPairView
 from django.contrib.auth import get_user_model
 from django.shortcuts import get_object_or_404
 from ...models import Profile, PasswordResetToken
 from .utils import send_activation_email
 from accounts.emails import send_password_reset_email
+
 User = get_user_model()
 
 
@@ -42,15 +47,19 @@ class CustomAuthToken(ObtainAuthToken):
     serializer_class = CustomAuthTokenSerializer
 
     def post(self, request, *args, **kwargs):
-        serializer = self.serializer_class(data=request.data, context={'request': request})
+        serializer = self.serializer_class(
+            data=request.data, context={"request": request}
+        )
         serializer.is_valid(raise_exception=True)
-        user = serializer.validated_data['user']
-        return Response({
-            'user_id': user.pk,
-            'email': user.email,
-            'user_type': user.user_type,
-        })
-    
+        user = serializer.validated_data["user"]
+        return Response(
+            {
+                "user_id": user.pk,
+                "email": user.email,
+                "user_type": user.user_type,
+            }
+        )
+
 
 class CustomDiscardAuthToken(APIView):
     permission_classes = [IsAuthenticated]
@@ -58,7 +67,7 @@ class CustomDiscardAuthToken(APIView):
     def post(self, request):
         Token.objects.filter(user=request.user).delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
-    
+
 
 class CustomTokenObtainPairView(TokenObtainPairView):
     serializer_class = CustomTokenObtainPairSerializer
@@ -72,16 +81,23 @@ class ChangePasswordApiView(generics.GenericAPIView):
     def get_object(self, queryset=None):
         obj = self.request.user
         return obj
-    
+
     def put(self, request, *args, **kwargs):
         self.object = self.get_object()
-        serializer = self.get_serializer(data= request.data)
+        serializer = self.get_serializer(data=request.data)
         if serializer.is_valid():
-            if not self.object.check_password(serializer.validated_data.get("old_password")):
-                return Response({"old_password" : "Wrong password."}, status=status.HTTP_400_BAD_REQUEST)
+            if not self.object.check_password(
+                serializer.validated_data.get("old_password")
+            ):
+                return Response(
+                    {"old_password": "Wrong password."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
             self.object.set_password(serializer.validated_data.get("new_password1"))
             self.object.save()
-            return Response({"details": "password changed successfully!"}, status=status.HTTP_200_OK)
+            return Response(
+                {"details": "password changed successfully!"}, status=status.HTTP_200_OK
+            )
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
@@ -91,7 +107,7 @@ class ProfileApiView(generics.RetrieveUpdateAPIView):
 
     def get_queryset(self):
         return Profile.objects.filter(user=self.request.user)
-    
+
     def get_object(self):
         return get_object_or_404(self.get_queryset(), user=self.request.user)
 
@@ -101,15 +117,15 @@ class ActivationView(generics.GenericAPIView):
     permission_classes = [AllowAny]
 
     def get(self, request, token, *args, **kwargs):
-        serializer = self.get_serializer(data={'token': token})
+        serializer = self.get_serializer(data={"token": token})
         serializer.is_valid(raise_exception=True)
 
-        token_obj = serializer.context['token_obj']
+        token_obj = serializer.context["token_obj"]
         user = token_obj.user
 
         user.is_verified = True
         user.is_active = True
-        user.save(update_fields=['is_verified', 'is_active'])
+        user.save(update_fields=["is_verified", "is_active"])
 
         token_obj.delete()
 
@@ -131,12 +147,12 @@ class ActivationCodeView(generics.GenericAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        token_obj = serializer.validated_data['token_obj']
+        token_obj = serializer.validated_data["token_obj"]
         user = token_obj.user
 
         user.is_verified = True
         user.is_active = True
-        user.save(update_fields=['is_verified', 'is_active'])
+        user.save(update_fields=["is_verified", "is_active"])
 
         token_obj.delete()
 
@@ -154,7 +170,7 @@ class ResendActivationView(generics.GenericAPIView):
     permission_classes = [AllowAny]
 
     def post(self, request, *args, **kwargs):
-        email = request.data.get('email', '').lower().strip()
+        email = request.data.get("email", "").lower().strip()
 
         generic_response = {
             "detail": "اگر این ایمیل در سیستم ثبت شده باشد، لینک فعال‌سازی ارسال می‌شود!"
@@ -177,7 +193,6 @@ class ResendActivationView(generics.GenericAPIView):
         send_activation_email(user, token_obj, request)
 
         return Response(generic_response, status=status.HTTP_200_OK)
- 
 
 
 class PasswordResetRequestApiView(generics.GenericAPIView):
@@ -188,7 +203,7 @@ class PasswordResetRequestApiView(generics.GenericAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        email = serializer.validated_data['email']
+        email = serializer.validated_data["email"]
 
         generic_response = {
             "detail": "اگر این ایمیل در سیستم ثبت شده باشد، لینک بازنشانی ارسال می‌شود!"
@@ -214,11 +229,11 @@ class PasswordResetConfirmApiView(generics.GenericAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        token_obj = serializer.validated_data['token_obj']
+        token_obj = serializer.validated_data["token_obj"]
         user = token_obj.user
 
-        user.set_password(serializer.validated_data['new_password'])
-        user.save(update_fields=['password'])
+        user.set_password(serializer.validated_data["new_password"])
+        user.save(update_fields=["password"])
         token_obj.delete()
 
         return Response(

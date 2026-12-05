@@ -6,16 +6,16 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('website', '0029_remove_privacysection_items'),
+        ("website", "0029_remove_privacysection_items"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='privacysetting',
-            name='cookie_description',
+            model_name="privacysetting",
+            name="cookie_description",
         ),
         migrations.RemoveField(
-            model_name='privacysetting',
-            name='cookie_enabled',
+            model_name="privacysetting",
+            name="cookie_enabled",
         ),
     ]

@@ -9,6 +9,7 @@ from dashboard.customer.forms import ProfileForm, ChangePassForm
 
 class CustomerDashboard(IsCustomerUserType, TemplateView):
     """صفحه اصلی داشبورد مشتری"""
+
     template_name = "dashboard/customer/home.html"
 
     def get_context_data(self, **kwargs):
@@ -20,6 +21,7 @@ class CustomerDashboard(IsCustomerUserType, TemplateView):
 
 class ProfileView(IsCustomerUserType, SuccessMessageMixin, UpdateView):
     """ویرایش پروفایل مشتری"""
+
     template_name = "dashboard/customer/profile/profile.html"
     form_class = ProfileForm
     success_url = reverse_lazy("dashboard:customer:profile")
@@ -31,6 +33,7 @@ class ProfileView(IsCustomerUserType, SuccessMessageMixin, UpdateView):
 
 class ChangePassView(IsCustomerUserType, SuccessMessageMixin, PasswordChangeView):
     """تغییر رمز عبور مشتری"""
+
     template_name = "dashboard/customer/profile/change-pass.html"
     form_class = ChangePassForm
     success_url = reverse_lazy("dashboard:customer:change-pass")

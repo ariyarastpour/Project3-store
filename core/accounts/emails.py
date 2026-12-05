@@ -5,13 +5,11 @@ from django.urls import reverse
 
 def send_password_reset_email(user, token_obj, request):
 
-    reset_path = reverse('accounts-api-v1:reset-password-confirm')
-    
-    reset_link = request.build_absolute_uri(
-        f"{reset_path}?token={token_obj.token}"
-    )
+    reset_path = reverse("accounts-api-v1:reset-password-confirm")
 
-    subject = 'بازنشانی رمز عبور'
+    reset_link = request.build_absolute_uri(f"{reset_path}?token={token_obj.token}")
+
+    subject = "بازنشانی رمز عبور"
     message = f"""
 درود،
 

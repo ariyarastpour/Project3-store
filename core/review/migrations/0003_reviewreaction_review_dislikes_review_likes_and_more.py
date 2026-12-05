@@ -9,70 +9,115 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('accounts', '0001_initial'),
-        ('review', '0002_alter_review_published_date'),
-        ('shop', '0004_productgallery'),
+        ("accounts", "0001_initial"),
+        ("review", "0002_alter_review_published_date"),
+        ("shop", "0004_productgallery"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='ReviewReaction',
+            name="ReviewReaction",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('reaction', models.CharField(choices=[('like', 'پسندیدن'), ('dislike', 'نپسندیدن')], max_length=10)),
-                ('created_date', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "reaction",
+                    models.CharField(
+                        choices=[("like", "پسندیدن"), ("dislike", "نپسندیدن")],
+                        max_length=10,
+                    ),
+                ),
+                ("created_date", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.AddField(
-            model_name='review',
-            name='dislikes',
+            model_name="review",
+            name="dislikes",
             field=models.IntegerField(default=0),
         ),
         migrations.AddField(
-            model_name='review',
-            name='likes',
+            model_name="review",
+            name="likes",
             field=models.IntegerField(default=0),
         ),
         migrations.AddField(
-            model_name='review',
-            name='parent',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='replies', to='review.review'),
+            model_name="review",
+            name="parent",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="replies",
+                to="review.review",
+            ),
         ),
         migrations.AlterField(
-            model_name='review',
-            name='product',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='reviews', to='shop.product'),
+            model_name="review",
+            name="product",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="reviews",
+                to="shop.product",
+            ),
         ),
         migrations.AlterField(
-            model_name='review',
-            name='rate',
-            field=models.IntegerField(blank=True, default=5, null=True, validators=[django.core.validators.MinValueValidator(0), django.core.validators.MaxValueValidator(5)]),
+            model_name="review",
+            name="rate",
+            field=models.IntegerField(
+                blank=True,
+                default=5,
+                null=True,
+                validators=[
+                    django.core.validators.MinValueValidator(0),
+                    django.core.validators.MaxValueValidator(5),
+                ],
+            ),
         ),
         migrations.AddIndex(
-            model_name='review',
-            index=models.Index(fields=['product', 'created_date'], name='review_revi_product_df468e_idx'),
+            model_name="review",
+            index=models.Index(
+                fields=["product", "created_date"],
+                name="review_revi_product_df468e_idx",
+            ),
         ),
         migrations.AddIndex(
-            model_name='review',
-            index=models.Index(fields=['user', 'created_date'], name='review_revi_user_id_956523_idx'),
+            model_name="review",
+            index=models.Index(
+                fields=["user", "created_date"], name="review_revi_user_id_956523_idx"
+            ),
         ),
         migrations.AddField(
-            model_name='reviewreaction',
-            name='review',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='reactions', to='review.review'),
+            model_name="reviewreaction",
+            name="review",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="reactions",
+                to="review.review",
+            ),
         ),
         migrations.AddField(
-            model_name='reviewreaction',
-            name='user',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL),
+            model_name="reviewreaction",
+            name="user",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL
+            ),
         ),
         migrations.AddIndex(
-            model_name='reviewreaction',
-            index=models.Index(fields=['user', 'review'], name='review_revi_user_id_51be13_idx'),
+            model_name="reviewreaction",
+            index=models.Index(
+                fields=["user", "review"], name="review_revi_user_id_51be13_idx"
+            ),
         ),
         migrations.AlterUniqueTogether(
-            name='reviewreaction',
-            unique_together={('user', 'review')},
+            name="reviewreaction",
+            unique_together={("user", "review")},
         ),
     ]

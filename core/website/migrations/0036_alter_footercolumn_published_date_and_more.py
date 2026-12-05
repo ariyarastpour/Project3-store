@@ -6,18 +6,18 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('website', '0035_alter_footerlink_published_date_and_more'),
+        ("website", "0035_alter_footerlink_published_date_and_more"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='footercolumn',
-            name='published_date',
+            model_name="footercolumn",
+            name="published_date",
             field=models.DateTimeField(auto_now=True),
         ),
         migrations.AlterField(
-            model_name='footercolumn',
-            name='updated_date',
+            model_name="footercolumn",
+            name="updated_date",
             field=models.DateTimeField(),
         ),
     ]
